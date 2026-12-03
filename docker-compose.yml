@@ -1,0 +1,9 @@
+services:
+  unipresence:
+    build: .
+    container_name: unipresence
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/var/www/html/data
+    restart: unless-stopped
