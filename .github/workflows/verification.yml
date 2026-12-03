@@ -1,0 +1,22 @@
+name: Verification du projet
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Verifier la syntaxe PHP
+        run: |
+          find . -name "*.php" -print0 | xargs -0 -r -n1 php -l

@@ -1,0 +1,16 @@
+# Données JSON réelles
+/data/*.json
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Configuration locale
+.env
+
+# Dépendances
+vendor/
+
+# Système
+.DS_Store
+Thumbs.db
