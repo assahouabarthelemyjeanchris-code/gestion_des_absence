@@ -1,94 +1,40 @@
-# gestion_des_absence
-# UniPrésence — Application de gestion des présences
+# UniPrésence — Application web de gestion des présences universitaires
+
+Dépôt GitHub : https://github.com/assahouabarthelemyjeanchris-code/gestion_des_absence
 
 ## 1. Présentation du projet
+**UniPrésence** est une application web collaborative permettant à un enseignant ou un responsable de classe d'enregistrer, consulter et suivre numériquement les présences et absences des étudiants d'une classe universitaire par séance de cours.
 
-**UniPrésence** est une application web destinée à faciliter la gestion des présences et des absences des étudiants d'une classe universitaire.
+## 2. Fonctionnalités principales
+- **Gestion des séances** : création et sélection des séances de cours (date, matière, heure de début et heure de fin).
+- **Gestion des étudiants** : ajout, modification et suppression avec contrôle d'unicité du matricule.
+- **Feuille d'appel** : marquage des présences (`Présent` / `Absent`) sans doublon par étudiant et par séance.
+- **Recherche et filtrage** : recherche instantanée par nom, prénom ou matricule et filtre par statut.
+- **Historique et statistiques** : suivi chronologique complet et calcul automatique du total d'étudiants, présents, absents et taux de présence.
 
-Le projet est réalisé dans un cadre académique collaboratif. Il vise à mettre en pratique les connaissances en développement web, en gestion de versions avec Git/GitHub et en intégration continue.
+## 3. Technologies utilisées
+- **Frontend** : HTML5, CSS3, JavaScript (Fetch API)
+- **Backend & Stockage** : PHP 8.2, stockage léger au format JSON sécurisé (`data/`)
+- **Collaboration & CI/CD** : Git, GitHub, GitHub Actions (`verification.yml` et `build.yml`)
+- **Conteneurisation** : Docker, Docker Compose, GitHub Container Registry (GHCR)
 
-L'application sera développée avec HTML, CSS, JavaScript et PHP. Les données seront enregistrées dans des fichiers JSON, sans utilisation de base de données MySQL.
+## 4. Membres de l'équipe et répartition des rôles
 
-## 2. Objectifs
+| Nom et prénom | Rôle | Branche GitHub | Responsabilités |
+| :--- | :--- | :--- | :--- |
+| **Assahoua Barthélémy Jean Chris** | Chef de projet & Développeur Backend | `feature/backend` (Mainteneur `main`) | Coordination, revue et fusion des PR, API PHP (`php/`), stockage JSON (`data/`), logique JavaScript (`js/script.js`), CI/CD et Docker |
+| **Gnagne Keanet Marc-Yvann** | Développeur Frontend | `feature/frontend` | Structure HTML complète de l'interface, formulaires et tableaux (`index.php`) |
+| **Kouya Yvan** | Développeur Design | `feature/design` | Conception graphique, mise en page responsive et composants UI (`css/style.css`) |
 
-- Faciliter l'enregistrement des présences.
-- Gérer la liste des étudiants d'une classe.
-- Organiser les séances de cours.
-- Consulter l'historique des présences et des absences.
-- Produire des statistiques simples.
-- Apprendre à travailler en équipe avec Git et GitHub.
+## 5. Organisation Git et intégration continue (CI/CD)
+- **Branche principale (`main`)** : version stable validée uniquement par Pull Request (aucun push direct).
+- **Quotas respectés** : maximum **10 commits** et **5 Pull Requests** par collaborateur.
+- **Vérification continue (`.github/workflows/verification.yml`)** : contrôle automatique de la syntaxe de tous les fichiers PHP (`php -l`) à chaque `push` et chaque `pull_request`.
+- **Build continu (`.github/workflows/build.yml`)** : construction et publication automatiques de l'image Docker sur GHCR après chaque fusion sur `main`.
 
-## 3. Fonctionnalités principales
+## 6. Installation et exécution
 
-- Ajouter, modifier et supprimer un étudiant.
-- Afficher la liste des étudiants.
-- Créer une séance de cours.
-- Enregistrer la présence ou l'absence d'un étudiant.
-- Consulter l'historique des présences.
-- Calculer les statistiques de présence et d'absence.
-- Rechercher un étudiant.
-
-## 4. Technologies utilisées
-
-| Technologie | Utilisation |
-|---|---|
-| HTML5 | Structure des pages |
-| CSS3 | Mise en forme et design |
-| JavaScript | Interactions et dynamisme |
-| PHP | Traitement des données |
-| JSON | Stockage des informations |
-| Git | Gestion des versions |
-| GitHub | Collaboration et hébergement du code |
-| GitHub Actions | Intégration continue |
-| Docker | Conteneurisation de l'application |
-
-## 5. Membres de l'équipe
-
-| Nom et prénom | Responsabilité |
-|---|---|
-| Assahoua Barthélémy Jean Chris | Chef de projet, coordination et Développement JavaScript et Backend PHP/JSON |
-| Kouya Yvan | Développement CSS et conception du design |
-| Gnagne Keanet Marc-Yvann | développement Frontend |
-
-## 6. Organisation des branches
-
-Le projet utilise une organisation basée sur plusieurs branches :
-
-- `main` : branche principale contenant les versions validées du projet.
-- `feature/frontend` : développement de l'interface HTML.
-- `feature/design` : développement du design CSS.
-- `feature/backend` : développement des fonctionnalités JavaScript et PHP.
-
-Chaque collaborateur travaille sur sa propre branche et propose ses modifications à travers une Pull Request.
-
-Les modifications ne sont intégrées à `main` qu'après vérification.
-
-## 7. Règles de collaboration
-
-- Chaque membre doit utiliser sa branche de travail.
-- Chaque membre est limité à 10 commits maximum.
-- Chaque membre est limité à 5 Pull Requests maximum.
-- Les messages de commit doivent être explicites.
-- Les Pull Requests doivent être vérifiées avant leur fusion.
-- Les modifications directes sur `main` sont interdites.
-- Les vérifications automatiques doivent réussir avant la fusion.
-
-## 8. Intégration continue
-
-GitHub Actions sera utilisé pour :
-
-1. Vérifier la syntaxe des fichiers PHP à chaque push.
-2. Vérifier les Pull Requests.
-3. Construire automatiquement l'image Docker lorsque des modifications sont intégrées à `main`.
-
-## 9. Docker
-
-Une image Docker sera créée afin de faciliter l'installation et l'exécution de l'application sur différentes machines.
-
-Le projet utilisera PHP avec Apache comme environnement d'exécution.
-
-
-**Nom du projet :** Gestion des Absences  
-**Dépôt GitHub :** gestion_des_absence  
-**Branche principale :** main  
-**Équipe :** 3 collaborateurs
+### Option A — Via l'image Docker publiée (recommandé)
+```bash
+docker pull ghcr.io/assahouabarthelemyjeanchris-code/gestion_des_absence:latest
+docker run -d -p 8080:80 ghcr.io/assahouabarthelemyjeanchris-code/gestion_des_absence:latest
